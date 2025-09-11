@@ -3,13 +3,16 @@
 namespace App\Entity\Trait;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 trait TimestanpableTrait
 {
     #[ORM\Column()]
+    #[Groups(['timestamp:read'])]
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column()]
+    #[Groups(['timestamp:read'])]
     private ?\DateTimeImmutable $updatedAt = null;
 
     public function getCreatedAt(): ?\DateTimeImmutable {

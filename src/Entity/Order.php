@@ -8,6 +8,7 @@ use App\Repository\OrderRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
 #[ORM\Table(name: '`order`')]
@@ -23,12 +24,14 @@ class Order implements TimestanpableInterface
 
     #[ORM\ManyToOne(inversedBy: 'orders')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['order:read'])]
     private ?User $customer = null;
 
     /**
      * @var Collection<int, Pizza>
      */
     #[ORM\ManyToMany(targetEntity: Pizza::class, inversedBy: 'orders')]
+    #[Groups(['order:read'])]
     private Collection $pizzas;
 
     public function __construct()

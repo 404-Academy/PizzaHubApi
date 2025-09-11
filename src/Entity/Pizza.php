@@ -10,6 +10,8 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\HasLifecycleCallbacks;
+use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: PizzaRepository::class)]
 #[HasLifecycleCallbacks]
@@ -20,19 +22,26 @@ class Pizza implements TimestanpableInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['pizza:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank]
+    #[Groups(['pizza:read', 'pizza:create'])]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['pizza:read', 'pizza:create', 'pizza:update'])]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Assert\Positive]
+    #[Groups(['pizza:read', 'pizza:create', 'pizza:update'])]
     private ?float $price = null;
 
     #[ORM\Column]
-    private ?bool $isAvailable = null;
+    #[Groups(['pizza:read', 'pizza:create', 'pizza:update'])]
+    private ?bool $isAvailable = true;
 
     /**
      * @var Collection<int, Order>

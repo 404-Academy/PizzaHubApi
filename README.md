@@ -127,7 +127,7 @@ symfony serve
 
 ```json
 {
-  "pizzas": [1, 2, 4]
+  "pizzaIds": [1, 2, 4]
 }
 ```
 
@@ -135,17 +135,17 @@ symfony serve
 
 ## Routes à implémenter
 
-| Route               | Méthode | Accès  | Description                            |
-|--------------------|---------|--------|----------------------------------------|
-| `/api/orders`      | POST    | Privé  | Crée une commande                      |
-| `/api/orders/me`   | GET     | Privé  | Affiche les commandes de l’utilisateur |
+| Route              | Méthode | Accès  | Description                            |
+|-------------------|---------|--------|----------------------------------------|
+| `/api/orders`     | POST    | Privé  | Crée une commande                      |
+| `/api/orders`   | GET     | Privé  | Affiche les commandes de l’utilisateur |
 
 ---
 
 ## Suggestions
 
 - Retourner des réponses cohérentes avec les bons **codes HTTP** (`201`, `400`, `401`, `403`, `404`, etc.)
-- Créer un `OrderInput` et `OrderOutput` DTO pour structurer les données
+- Créer un `OrderInput` DTO pour structurer les données
 - Utiliser `SerializerInterface` pour sérialiser proprement les entités
 - Restreindre l’accès aux commandes via `security.yaml` et `is_granted('ROLE_USER')`
 
